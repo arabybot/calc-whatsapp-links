@@ -1,6 +1,7 @@
 """Every word the extension shows, in English, Arabic and French."""
 
 TEXTS = {
+    "ok": ("OK", "حسنًا", "OK"),
     # Why a number cannot be used
     "empty": ("There is no number here.", "لا يوجد رقم هنا.", "Il n'y a pas de numéro ici."),
     "letters": ("This is not a phone number.", "هذا ليس رقم هاتف.", "Ce n'est pas un numéro de téléphone."),

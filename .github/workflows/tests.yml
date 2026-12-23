@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-calc libreoffice-dev python3-uno > /dev/null
+      - run: sudo apt-get -o Acquire::Retries=4 -o Acquire::http::Timeout=20 update -qq && sudo apt-get -o Acquire::Retries=4 -o Acquire::http::Timeout=20 install -y -qq libreoffice-calc libreoffice-dev python3-uno > /dev/null
       - run: soffice --version && python3 tools/build.py
       - run: /usr/bin/python3 tests/office.py dist/chat-links-for-whatsapp.oxt
       - uses: actions/upload-artifact@v4

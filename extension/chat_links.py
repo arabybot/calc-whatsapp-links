@@ -87,10 +87,10 @@ class Commands(unohelper.Base, XJobExecutor, XServiceInfo):
                 written, left = sheet.tidy(document, language, region)
         except sheet.Refused as refused:
             if not given:
-                window.tell(frame, title, str(refused), warning=True)
+                window.tell(self.context, frame, title, str(refused), texts.say(language, "ok"))
             return
         if not given:
-            window.tell(frame, title, window.summary(language, name + "_done", written, left), warning=bool(left))
+            window.tell(self.context, frame, title, window.summary(language, name + "_done", written, left), texts.say(language, "ok"))
 
     def getImplementationName(self):
         return COMMANDS
