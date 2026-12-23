@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="CalcAddIns" oor:package="org.openoffice.Office">
+  <node oor:name="AddInInfo">
+    <node oor:name="com.arabybot.calc.ChatLinks" oor:op="replace">
+      <node oor:name="AddInFunctions">
+        <node oor:name="waPhone" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">WAPHONE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Gives a phone number in its international form, such as +201001234567</value>
+            <value xml:lang="ar">يكتب رقم الهاتف بالصيغة الدولية مثل ‎+201001234567</value>
+            <value xml:lang="fr">Donne un numéro de téléphone sous sa forme internationale, comme +201001234567</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en-US">WAPHONE</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="number" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Number</value>
+                <value xml:lang="ar">الرقم</value>
+                <value xml:lang="fr">Numéro</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">The phone number, the way it is written: 0100 123 4567 or +20 100 123 4567</value>
+                <value xml:lang="ar">رقم الهاتف كما هو مكتوب: ‎0100 123 4567 أو ‎+20 100 123 4567</value>
+                <value xml:lang="fr">Le numéro tel qu'il est écrit : 0612 34 56 78 ou +33 6 12 34 56 78</value>
+              </prop>
+            </node>
+            <node oor:name="country" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Country</value>
+                <value xml:lang="ar">الدولة</value>
+                <value xml:lang="fr">Pays</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Needed when the number does not start with +: "EG", 20 or "Egypt"</value>
+                <value xml:lang="ar">مطلوبة إن لم يبدأ الرقم بعلامة +: مثل "مصر" أو "EG" أو 20</value>
+                <value xml:lang="fr">Nécessaire si le numéro ne commence pas par + : "FR", 33 ou "France"</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="waLink" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">WALINK</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Gives the link that opens a WhatsApp chat with this number</value>
+            <value xml:lang="ar">يكتب الرابط الذي يفتح محادثة واتساب مع هذا الرقم</value>
+            <value xml:lang="fr">Donne le lien qui ouvre une conversation WhatsApp avec ce numéro</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en-US">WALINK</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="number" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Number</value>
+                <value xml:lang="ar">الرقم</value>
+                <value xml:lang="fr">Numéro</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">The phone number, the way it is written: 0100 123 4567 or +20 100 123 4567</value>
+                <value xml:lang="ar">رقم الهاتف كما هو مكتوب: ‎0100 123 4567 أو ‎+20 100 123 4567</value>
+                <value xml:lang="fr">Le numéro tel qu'il est écrit : 0612 34 56 78 ou +33 6 12 34 56 78</value>
+              </prop>
+            </node>
+            <node oor:name="country" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Country</value>
+                <value xml:lang="ar">الدولة</value>
+                <value xml:lang="fr">Pays</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Needed when the number does not start with +: "EG", 20 or "Egypt"</value>
+                <value xml:lang="ar">مطلوبة إن لم يبدأ الرقم بعلامة +: مثل "مصر" أو "EG" أو 20</value>
+                <value xml:lang="fr">Nécessaire si le numéro ne commence pas par + : "FR", 33 ou "France"</value>
+              </prop>
+            </node>
+            <node oor:name="message" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Message</value>
+                <value xml:lang="ar">الرسالة</value>
+                <value xml:lang="fr">Message</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">What waits in the chat, ready to send (optional)</value>
+                <value xml:lang="ar">النص الذي ينتظر في المحادثة جاهزًا للإرسال (اختياري)</value>
+                <value xml:lang="fr">Le texte prêt à envoyer dans la conversation (facultatif)</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="waProblem" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">WAPROBLEM</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Says what is wrong with a phone number; empty when it is fine</value>
+            <value xml:lang="ar">يوضح مشكلة رقم الهاتف، ويبقى فارغًا إن كان الرقم سليمًا</value>
+            <value xml:lang="fr">Dit ce qui ne va pas dans un numéro ; vide s'il est correct</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en-US">WAPROBLEM</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="number" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Number</value>
+                <value xml:lang="ar">الرقم</value>
+                <value xml:lang="fr">Numéro</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">The phone number, the way it is written: 0100 123 4567 or +20 100 123 4567</value>
+                <value xml:lang="ar">رقم الهاتف كما هو مكتوب: ‎0100 123 4567 أو ‎+20 100 123 4567</value>
+                <value xml:lang="fr">Le numéro tel qu'il est écrit : 0612 34 56 78 ou +33 6 12 34 56 78</value>
+              </prop>
+            </node>
+            <node oor:name="country" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Country</value>
+                <value xml:lang="ar">الدولة</value>
+                <value xml:lang="fr">Pays</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Needed when the number does not start with +: "EG", 20 or "Egypt"</value>
+                <value xml:lang="ar">مطلوبة إن لم يبدأ الرقم بعلامة +: مثل "مصر" أو "EG" أو 20</value>
+                <value xml:lang="fr">Nécessaire si le numéro ne commence pas par + : "FR", 33 ou "France"</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

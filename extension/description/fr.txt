@@ -1,0 +1,1 @@
+Transforme une colonne de numéros en liens qui ouvrent une conversation WhatsApp, chacun avec son message. Lit les numéros de tous les pays, comme on les écrit.

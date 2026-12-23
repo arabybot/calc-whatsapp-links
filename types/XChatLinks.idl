@@ -1,0 +1,7 @@
+module com { module arabybot { module calc {
+    interface XChatLinks {
+        string waPhone([in] any number, [in] any country);
+        string waLink([in] any number, [in] any country, [in] any message);
+        string waProblem([in] any number, [in] any country);
+    };
+}; }; };

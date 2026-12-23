@@ -1,0 +1,1 @@
+Turns a column of phone numbers into links that open a WhatsApp chat, each with its own message. Reads the numbers of every country, the way people write them.
