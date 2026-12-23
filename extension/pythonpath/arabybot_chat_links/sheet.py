@@ -38,9 +38,12 @@ class Selection:
         first = self.sheet.getCellRangeByPosition(0, 0, self.last_column, 0).getDataArray()[0]
         self.headings = [value if isinstance(value, str) else "" for value in first]
         # A heading above the numbers is not a number
-        self.heading_row = None
-        if self.rows[0][0] == 0 and isinstance(self.rows[0][1], str) and not any(sign.isdecimal() for sign in self.rows[0][1]):
-            self.heading_row = self.rows.pop(0)[0]
+        above = self.text(self.column, 0)
+        self.heading_row = 0 if above and self.rows[0][0] < 2 and not any(sign.isdecimal() for sign in above) else None
+        if self.heading_row == self.rows[0][0]:
+            self.rows.pop(0)
+        if not self.rows:
+            raise Refused(texts.say(language, "select"))
 
     def text(self, column, row):
         return self.sheet.getCellByPosition(column, row).getString()
@@ -74,6 +77,12 @@ class Step:
         self.document.getUndoManager().leaveUndoContext()
 
 
+def like(source, cells):
+    """The new cells take the letters of the column they belong to"""
+    for name in ("CharFontName", "CharHeight", "CharFontNameComplex", "CharHeightComplex", "CharWeight", "CharWeightComplex"):
+        setattr(cells, name, getattr(source, name))
+
+
 def write_links(document, language, country, message=""):
     """Gives how many links were written, and the cells that hold no usable number: [(row, reason)]"""
     chosen = Selection(document, language)
@@ -83,7 +92,11 @@ def write_links(document, language, country, message=""):
     target, written, left = chosen.free_column(), 0, []
     with chosen.step(texts.say(language, "links_title")):
         if chosen.heading_row is not None:
-            chosen.sheet.getCellByPosition(target, chosen.heading_row).setString(texts.say(language, "heading"))
+            heading = chosen.sheet.getCellByPosition(target, chosen.heading_row)
+            heading.setString(texts.say(language, "heading"))
+            like(chosen.sheet.getCellByPosition(chosen.column, chosen.heading_row), heading)
+        like(chosen.sheet.getCellByPosition(chosen.column, chosen.rows[0][0]),
+             chosen.sheet.getCellRangeByPosition(target, chosen.rows[0][0], target, chosen.rows[-1][0]))
         for row, value in chosen.rows:
             cell = chosen.sheet.getCellByPosition(target, row)
             try:

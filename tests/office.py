@@ -13,6 +13,7 @@ import time
 import uno
 from com.sun.star.beans import PropertyValue
 
+sys.stdout.reconfigure(encoding="utf-8")
 package = os.path.abspath(sys.argv[1])
 office = sys.argv[2] if len(sys.argv) > 2 else "soffice"
 folder = tempfile.mkdtemp()
@@ -88,7 +89,10 @@ menu.trigger("tidy:EG")
 same([cell("A%d" % row).getString() for row in range(2, 8)],
      ["+201001234567", "+201112345678", "+966501234567", "0100 12", "", "+201223456789"], "the numbers in order, the wrong one as it was")
 menu.trigger("links:EG:{City}")
-same(cell("D2").getString(), "", "a column that is not there writes nothing")
+same(cell("D2").getString() + cell("D1").getString(), "", "a column that is not there writes nothing")
+
+menu.trigger("links:EG:")
+same([cell("D1").getString(), cell("D2").getTextFields().getByIndex(0).URL], ["WhatsApp", "https://wa.me/201001234567"], "the heading above a selection")
 
 document.close(True)
 try:

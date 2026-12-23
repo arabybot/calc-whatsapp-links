@@ -96,6 +96,8 @@ def ask(context, frame, language, with_message):
     dialog = create("com.sun.star.awt.UnoControlDialog", context)
     dialog.setModel(model)
     dialog.createPeer(create("com.sun.star.awt.Toolkit", context), frame.getContainerWindow())
+    outside, inside = frame.getContainerWindow().getPosSize(), dialog.getPosSize()
+    dialog.setPosSize(max(0, (outside.Width - inside.Width) // 2), max(0, (outside.Height - inside.Height) // 3), 0, 0, 3)
     try:
         if not dialog.execute():
             return None
