@@ -90,9 +90,9 @@ def ask(context, frame, language, with_message):
     if with_message:
         add("FixedText", "message_label", 10, 43, 210, 10, Label=say("message"))
         add("Edit", "message", 10, 54, 210, 62, MultiLine=True, VScroll=True, Text=str(kept.get("message") or ""))
-        add("FixedText", "help", 10, 120, 210, 22, MultiLine=True, Label=say("places").replace("%s", say("example")))
+        add("FixedText", "help", 10, 120, 210, 22, MultiLine=True, NoLabel=True, Label=say("places").replace("%s", say("example")))
     else:
-        add("FixedText", "help", 10, 40, 210, 30, MultiLine=True, Label=say("tidy_help"))
+        add("FixedText", "help", 10, 40, 210, 30, MultiLine=True, NoLabel=True, Label=say("tidy_help"))
     bottom = model.Height - 22
     add("Button", "cancel", 108, bottom, 52, 14, Label=say("cancel"), PushButtonType=2)
     add("Button", "go", 168, bottom, 52, 14, Label=say("write" if with_message else "tidy"), PushButtonType=1, DefaultButton=True)
@@ -120,7 +120,7 @@ def tell(context, frame, title, text, close):
     model.Title, model.Width, model.Height = title, 230, 10 * lines + 46
     label = model.createInstance("com.sun.star.awt.UnoControlFixedTextModel")
     label.PositionX, label.PositionY, label.Width, label.Height = 10, 10, 210, 10 * lines + 4
-    label.MultiLine, label.Label = True, text
+    label.MultiLine, label.NoLabel, label.Label = True, True, text
     model.insertByName("text", label)
     button = model.createInstance("com.sun.star.awt.UnoControlButtonModel")
     button.PositionX, button.PositionY, button.Width, button.Height = 168, model.Height - 22, 52, 14
