@@ -40,7 +40,11 @@ The country can be its two letters (`"EG"`), its calling code (`20`) or its name
 - Numbers that Calc took for an amount and cut the first 0 from: `1001234567`.
 - Numbers copied from a chat or a page, with the invisible marks around them, and `wa.me` links.
 
-The rules come from Google's [libphonenumber](https://github.com/google/libphonenumber), and the tests compare the answers with it for every country. A number that exists is not always on WhatsApp: only WhatsApp knows that, when you open the chat. No sheet needed for one link? Use the [WhatsApp link generator](https://arabybot.com/tools/whatsapp-link-generator?lang=en).
+The rules come from Google's [libphonenumber](https://github.com/google/libphonenumber), and the tests compare the answers with it for every country. A number that exists is not always on WhatsApp: only WhatsApp knows that, when you open the chat.
+
+## Without LibreOffice
+
+The same links can be written with a formula in Google Sheets and in Excel on Windows, or by pasting the list in a page: [a WhatsApp message with each customer's name](https://arabybot.com/tools/whatsapp-bulk-message-personalizer?lang=en). For one number there is the [WhatsApp link generator](https://arabybot.com/tools/whatsapp-link-generator?lang=en).
 
 ## From a macro
 
