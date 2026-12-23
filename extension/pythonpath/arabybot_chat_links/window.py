@@ -85,9 +85,7 @@ def ask(context, frame, language, with_message):
     listed.SelectedItems = ([code for code, _ in choices].index(region),)
     if with_message:
         add("FixedText", "message_label", 10, 43, 210, 10, Label=say("message"))
-        field = add("Edit", "message", 10, 54, 210, 62, MultiLine=True, VScroll=True, Text=str(kept.get("message") or ""))
-        if language == "ar" and field.getPropertySetInfo().hasPropertyByName("WritingMode"):
-            field.WritingMode = 1  # com.sun.star.text.WritingMode2.RL_TB: the full stop goes to the left
+        add("Edit", "message", 10, 54, 210, 62, MultiLine=True, VScroll=True, Text=str(kept.get("message") or ""))
         add("FixedText", "help", 10, 120, 210, 22, MultiLine=True, Label=say("places").replace("%s", say("example")))
     else:
         add("FixedText", "help", 10, 40, 210, 30, MultiLine=True, Label=say("tidy_help"))
